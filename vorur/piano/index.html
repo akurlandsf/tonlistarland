@@ -362,7 +362,7 @@ html,body{overflow-x:clip}
         <div class="where">
           <p class="price">5.990 kr.<small>með vsk.</small></p>
           <p><strong>Fæst í Bónus, Mosfellsbæ</strong> og von bráðar í vefverslun.</p>
-          <p>Einnig má senda póst til að panta: <a href="mailto:tonlistarland@gmail.com?subject=P%C3%B6ntun%3A%20%C3%8D%20T%C3%B3nlistarlandi">tonlistarland@gmail.com</a></p>
+          <p>Einnig má panta bókina hjá höfundi með tölvupósti á <a href="mailto:tonlistarland@gmail.com">tonlistarland@gmail.com</a>. Við munum senda greiðsluhlekki síðar en einnig má greiða með millifærslu.</p>
         </div>
         <div class="cta">
           <a class="btn" href="#bok-itl">Um bókina</a>
@@ -424,18 +424,16 @@ html,body{overflow-x:clip}
         <p class="price">5.990 kr.<small>með vsk.</small></p>
         <div class="where">
           <p><strong>Fæst í Bónus, Mosfellsbæ</strong> og von bráðar í vefverslun.</p>
-          <p>Einnig má senda póst til að panta. Hakaðu við skilmálana, veldu fjölda og ýttu á hnappinn, eða skrifaðu beint á <span style="user-select:all">tonlistarland@gmail.com</span>.</p>
+          <p>Einnig má panta bókina hjá höfundi með tölvupósti á <span style="user-select:all">tonlistarland@gmail.com</span>. Við munum senda greiðsluhlekki síðar en einnig má greiða með millifærslu.</p>
         </div>
-        <label class="agree"><input type="checkbox" id="agree"> <span>Ég hef kynnt mér <a href="#skilmalar">skilmála</a> og <a href="#personuvernd">persónuverndarstefnu</a> Tónlistarlands.</span></label>
         <div class="buy">
           <div class="qty" role="group" aria-label="Fjöldi">
             <button type="button" id="qMinus" aria-label="Færri">−</button>
             <output id="qOut" aria-live="polite">1</output>
             <button type="button" id="qPlus" aria-label="Fleiri">+</button>
           </div>
-          <a class="btn yel" id="orderBtn" href="#" aria-disabled="true">Panta í tölvupósti</a>
+          <a class="btn yel" id="orderBtn" href="#">Panta með tölvupósti</a>
         </div>
-        <p class="note" id="agreeHint">Hakaðu við skilmálana til að geta pantað.</p>
       </div>
     </article>
     <div class="people">
@@ -766,13 +764,10 @@ let q=1; const qo=document.getElementById("qOut");
 document.getElementById("qMinus").onclick=()=>{q=Math.max(1,q-1);qo.textContent=q};
 document.getElementById("qPlus").onclick=()=>{q=Math.min(20,q+1);qo.textContent=q};
 /* Pöntun í tölvupósti: virk þegar hakað hefur verið við skilmálana */
-const agree=document.getElementById("agree"), orderBtn=document.getElementById("orderBtn"), agreeHint=document.getElementById("agreeHint");
-function syncAgree(){ orderBtn.setAttribute("aria-disabled", agree.checked?"false":"true"); agreeHint.hidden=agree.checked }
-agree.addEventListener("change",syncAgree); syncAgree();
+const orderBtn=document.getElementById("orderBtn");
 orderBtn.addEventListener("click",e=>{ e.preventDefault(); e.stopPropagation();
-  if(!agree.checked){ agreeHint.hidden=false; agreeHint.classList.add("warn"); agree.focus(); return }
   const subj="Pöntun: Í Tónlistarlandi ("+q+" stk.)";
-  const body="Góðan dag,\n\nÉg vil panta "+q+" "+(q>1?"eintök":"eintak")+" af bókinni Í Tónlistarlandi (5.990 kr. stk.).\n\nNafn:\nHeimilisfang:\nPóstnúmer og staður:\nSími:\n\nÉg hef kynnt mér skilmála og persónuverndarstefnu Tónlistarlands.\n";
+  const body="Góðan dag,\n\nÉg vil panta "+q+" "+(q>1?"eintök":"eintak")+" af bókinni Í Tónlistarlandi (5.990 kr. stk.).\n\nNafn:\nHeimilisfang:\nPóstnúmer og staður:\nSími:\n";
   location.href="mailto:tonlistarland@gmail.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body) });
 
 // Marglitir stafir eins og í merkinu
